@@ -1,5 +1,5 @@
 // Keeps the game working with no signal. make_share.py fills in the version and file list.
-const CACHE = "breachword-b3022d89976b", SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const CACHE = "breachword-3a5133692adc", SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys()
   .then(names => Promise.all(names.filter(n => n.startsWith("breachword-") && n !== CACHE).map(n => caches.delete(n))))
